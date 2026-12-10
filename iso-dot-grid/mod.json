@@ -1,0 +1,71 @@
+{
+  "apexMod": 2,
+  "minEngine": "0.1.0",
+  "madeWith": "0.3.0-rc.11",
+  "id": "iso-dot-grid",
+  "title": "an isometric dot grid (dots on a triangular lattice, for sketching 3D boxes…",
+  "author": "Hana",
+  "app": "excalidraw/excalidraw",
+  "upstream": "https://github.com/excalidraw/excalidraw.git",
+  "base": {
+    "ref": "v0.18.0",
+    "sha": "817d8c553c3389650f8b4503984a6d4a5d2f0c11"
+  },
+  "requires": [
+    {
+      "id": "dot-grid",
+      "hash": "c400d614c6167f52d995ed414d2498f0b0a89325a20151cf948f6190d3b6dc7f",
+      "source": "https://github.com/apex-engine-dev/frankie-excalidraw-mods-test/tree/3d1b7871e9ceceafb85b00e8d68b36185dd8cf0a/dot-grid"
+    }
+  ],
+  "checks": [
+    {
+      "name": "iso-drawn",
+      "run": "node \"$APEX_CHECKS/isogrid.mjs\" iso"
+    },
+    {
+      "name": "square-dots-unchanged",
+      "run": "node \"$APEX_CHECKS/isogrid.mjs\" square"
+    }
+  ],
+  "files": [
+    "packages/excalidraw/actions/actionToggleIsometricGrid.tsx",
+    "packages/excalidraw/actions/index.ts",
+    "packages/excalidraw/actions/types.ts",
+    "packages/excalidraw/components/App.tsx",
+    "packages/excalidraw/components/CommandPalette/CommandPalette.tsx",
+    "packages/excalidraw/data/restore.ts",
+    "packages/excalidraw/locales/en.json",
+    "packages/excalidraw/renderer/staticScene.ts",
+    "packages/excalidraw/types.ts"
+  ],
+  "guards": [
+    "square-dots-unchanged"
+  ],
+  "evidence": {
+    "state": "verified",
+    "proven": [
+      "iso-drawn"
+    ],
+    "guards": [
+      "square-dots-unchanged"
+    ],
+    "on": {
+      "version": "v0.18.0",
+      "commit": "817d8c553c3389650f8b4503984a6d4a5d2f0c11",
+      "os": "darwin-arm64",
+      "node": "22.22.1",
+      "date": "2026-12-10"
+    }
+  },
+  "setup": {
+    "install": "corepack yarn install --frozen-lockfile",
+    "test": "npm test",
+    "hints": [
+      "package.json has a build script (yarn --cwd ./excalidraw-app build). If the app must be built before it runs: apex config build \"npm run build\""
+    ],
+    "run": "cd excalidraw-app && ../node_modules/.bin/vite --port 3000 --strictPort",
+    "build": "cd excalidraw-app && VITE_APP_DISABLE_SENTRY=true VITE_APP_DISABLE_PREVENT_UNLOAD=true ../node_modules/.bin/vite build --outDir \"$APEX_BUILD/app\" --emptyOutDir"
+  },
+  "hash": "d56be6085a4ca786f7d358b791a01d39b8e1a90a45ea1ac1992f14fda0016476"
+}
