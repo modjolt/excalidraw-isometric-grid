@@ -67,7 +67,7 @@ index 7fbeec981c737f9b9df58b591f6f8187d7be8593..e963f5bf8a81c3212efdb52fc77678d9
    | "objectsSnapMode"
    | "stats"
 diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
-index d897b93db633c164dfa41e6cf0655af6158969f9..dfa6b443a3a2d38b0eb6092069192f3ff0a333dc 100644
+index 8b21fdaa731d0531b53c5525f5feeca3bbc03910..5f42ceb856e4708c96780ef16f46e19e47035d21 100644
 --- a/packages/excalidraw/components/App.tsx
 +++ b/packages/excalidraw/components/App.tsx
 @@ -27,6 +27,7 @@ import {

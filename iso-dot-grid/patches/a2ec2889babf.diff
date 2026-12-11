@@ -1,0 +1,244 @@
+diff --git a/packages/excalidraw/actions/actionToggleIsometricGrid.tsx b/packages/excalidraw/actions/actionToggleIsometricGrid.tsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..0094d3d68116f4abc03cc896e86fa57c46fb0c73
+--- /dev/null
++++ b/packages/excalidraw/actions/actionToggleIsometricGrid.tsx
+@@ -0,0 +1,38 @@
++import { register } from "./register";
++import type { AppState } from "../types";
++import { gridIcon } from "../components/icons";
++import { CaptureUpdateAction } from "../store";
++
++/**
++ * Isometric dot grid: dots on a triangular lattice (lines through them run vertically
++ * and at ±30°), for sketching 3D boxes and isometric diagrams. Builds on the dot-grid
++ * mod's gridType. Turning it on also shows the grid; turning it off goes back to lines.
++ */
++export const actionToggleIsometricGrid = register({
++  name: "isometricGrid",
++  icon: gridIcon,
++  keywords: ["isometric", "triangular", "dots", "grid", "3d", "paper"],
++  label: "labels.toggleIsometricGrid",
++  viewMode: true,
++  trackEvent: {
++    category: "canvas",
++    predicate: (appState) => appState.gridType === "isometric",
++  },
++  perform(elements, appState) {
++    const iso = !this.checked!(appState);
++    return {
++      appState: {
++        ...appState,
++        gridType: iso ? "isometric" : "lines",
++        gridModeEnabled: iso ? true : appState.gridModeEnabled,
++        objectsSnapModeEnabled: iso ? false : appState.objectsSnapModeEnabled,
++      },
++      captureUpdate: CaptureUpdateAction.EVENTUALLY,
++    };
++  },
++  checked: (appState: AppState) =>
++    appState.gridModeEnabled && appState.gridType === "isometric",
++  predicate: (element, appState, props) => {
++    return props.gridModeEnabled === undefined;
++  },
++});
+diff --git a/packages/excalidraw/actions/index.ts b/packages/excalidraw/actions/index.ts
+index 44c2ab90b68fe18cdba64a6e241b263b2dd5e5f5..accb27ba5146ab35a92dba3580450352489a1591 100644
+--- a/packages/excalidraw/actions/index.ts
++++ b/packages/excalidraw/actions/index.ts
+@@ -79,6 +79,7 @@ export {
+ 
+ export { actionToggleGridMode } from "./actionToggleGridMode";
+ export { actionToggleGridType } from "./actionToggleGridType";
++export { actionToggleIsometricGrid } from "./actionToggleIsometricGrid";
+ export { actionToggleZenMode } from "./actionToggleZenMode";
+ export { actionToggleObjectsSnapMode } from "./actionToggleObjectsSnapMode";
+ 
+diff --git a/packages/excalidraw/actions/types.ts b/packages/excalidraw/actions/types.ts
+index 7fbeec981c737f9b9df58b591f6f8187d7be8593..e963f5bf8a81c3212efdb52fc77678d934a7af9f 100644
+--- a/packages/excalidraw/actions/types.ts
++++ b/packages/excalidraw/actions/types.ts
+@@ -56,6 +56,7 @@ export type ActionName =
+   | "pasteStyles"
+   | "gridMode"
+   | "gridType"
++  | "isometricGrid"
+   | "zenMode"
+   | "objectsSnapMode"
+   | "stats"
+diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
+index 8b21fdaa731d0531b53c5525f5feeca3bbc03910..5f42ceb856e4708c96780ef16f46e19e47035d21 100644
+--- a/packages/excalidraw/components/App.tsx
++++ b/packages/excalidraw/components/App.tsx
+@@ -27,6 +27,7 @@ import {
+   actionSendToBack,
+   actionToggleGridMode,
+   actionToggleGridType,
++  actionToggleIsometricGrid,
+   actionToggleStats,
+   actionToggleZenMode,
+   actionUnbindText,
+@@ -10843,6 +10844,7 @@ class App extends React.Component<AppProps, AppState> {
+           ...options,
+           actionToggleGridMode,
+           actionToggleGridType,
++          actionToggleIsometricGrid,
+           actionToggleZenMode,
+           actionToggleViewMode,
+           actionToggleStats,
+@@ -10861,6 +10863,7 @@ class App extends React.Component<AppProps, AppState> {
+         CONTEXT_MENU_SEPARATOR,
+         actionToggleGridMode,
+         actionToggleGridType,
++        actionToggleIsometricGrid,
+         actionToggleObjectsSnapMode,
+         actionToggleZenMode,
+         actionToggleViewMode,
+diff --git a/packages/excalidraw/components/CommandPalette/CommandPalette.tsx b/packages/excalidraw/components/CommandPalette/CommandPalette.tsx
+index 4e7b8675807ce2a954cb6c5465327fdf6ea7de8e..d99275c3f116400dd773a9c313c9eaa80b6cd159 100644
+--- a/packages/excalidraw/components/CommandPalette/CommandPalette.tsx
++++ b/packages/excalidraw/components/CommandPalette/CommandPalette.tsx
+@@ -321,6 +321,7 @@ function CommandPaletteInner({
+         actionManager.actions.viewMode,
+         actionManager.actions.gridMode,
+         actionManager.actions.gridType,
++        actionManager.actions.isometricGrid,
+         actionManager.actions.objectsSnapMode,
+         actionManager.actions.toggleShortcuts,
+         actionManager.actions.selectAll,
+diff --git a/packages/excalidraw/data/restore.ts b/packages/excalidraw/data/restore.ts
+index 983a8a80461c29085481a0408020a1e8cb769860..c2758d1124542339ea146c92b3e92481d55a2643 100644
+--- a/packages/excalidraw/data/restore.ts
++++ b/packages/excalidraw/data/restore.ts
+@@ -745,7 +745,10 @@ export const restoreAppState = (
+     gridStep: getNormalizedGridStep(
+       isFiniteNumber(appState.gridStep) ? appState.gridStep : DEFAULT_GRID_STEP,
+     ),
+-    gridType: appState.gridType === "dots" ? "dots" : "lines",
++    gridType:
++      appState.gridType === "dots" || appState.gridType === "isometric"
++        ? appState.gridType
++        : "lines",
+     editingFrame: null,
+   };
+ };
+diff --git a/packages/excalidraw/locales/en.json b/packages/excalidraw/locales/en.json
+index 53e0bc0e2dee0696a81f45d92600b08c99ab29f3..e203a7bedc3e141f3d4cbcd19755ce6800124524 100644
+--- a/packages/excalidraw/locales/en.json
++++ b/packages/excalidraw/locales/en.json
+@@ -97,6 +97,7 @@
+     "collaborators": "Collaborators",
+     "toggleGrid": "Toggle grid",
+     "toggleDotGrid": "Dot grid",
++    "toggleIsometricGrid": "Isometric grid",
+     "addToLibrary": "Add to library",
+     "removeFromLibrary": "Remove from library",
+     "libraryLoadingMessage": "Loading library…",
+diff --git a/packages/excalidraw/renderer/staticScene.ts b/packages/excalidraw/renderer/staticScene.ts
+index 78ff53ddcae845353c611ed56927863449209d1a..0ea0ce7d526debd073b3e39498233c929c040e98 100644
+--- a/packages/excalidraw/renderer/staticScene.ts
++++ b/packages/excalidraw/renderer/staticScene.ts
+@@ -172,6 +172,75 @@ const strokeDotGrid = (
+   context.restore();
+ };
+ 
++/**
++ * isometric dot grid: dots on a triangular lattice. Dots are gridSize apart in each
++ * column; columns are gridSize·√3/2 apart and every other one is shifted by half a step,
++ * so neighbouring dots lie vertically above each other and at ±30° (and every dot has
++ * six neighbours at the same distance).
++ */
++const strokeIsometricDotGrid = (
++  context: CanvasRenderingContext2D,
++  /** distance between neighbouring dots */
++  gridSize: number,
++  /** every gridStep-th dot (on a larger lattice of the same shape) is drawn larger */
++  gridStep: number,
++  scrollX: number,
++  scrollY: number,
++  zoom: Zoom,
++  width: number,
++  height: number,
++) => {
++  const colStep = (gridSize * Math.sqrt(3)) / 2;
++  const actualGridSize = gridSize * zoom.value;
++  const regularRadius = 1.25 / zoom.value;
++  const boldRadius = 2 / zoom.value;
++  const mod = (a: number, n: number) => ((a % n) + n) % n;
++
++  context.save();
++  const regular = new Path2D();
++  const bold = new Path2D();
++  const addDot = (path: Path2D, x: number, y: number, r: number) => {
++    path.moveTo(x + r, y);
++    path.arc(x, y, r, 0, Math.PI * 2);
++  };
++
++  // scene point (sx, sy) is drawn at (sx + scrollX, sy + scrollY) in this (zoomed) context
++  const kFrom = Math.floor(-scrollX / colStep) - 1;
++  const kTo = Math.ceil((width - scrollX) / colStep) + 1;
++  for (let k = kFrom; k <= kTo; k++) {
++    const odd = mod(k, 2) === 1;
++    const shift = odd ? gridSize / 2 : 0;
++    const x = k * colStep + scrollX;
++    const rFrom = Math.floor((-scrollY - shift) / gridSize) - 1;
++    const rTo = Math.ceil((height - scrollY - shift) / gridSize) + 1;
++    for (let r = rFrom; r <= rTo; r++) {
++      const y = r * gridSize + shift + scrollY;
++      // the larger dots form the same lattice, gridStep times as large
++      const isBold =
++        gridStep > 1 &&
++        mod(k, gridStep) === 0 &&
++        mod(
++          r - (mod(k / gridStep, 2) === 1 ? Math.floor(gridStep / 2) : 0),
++          gridStep,
++        ) === 0;
++      if (!isBold && actualGridSize < 10) {
++        continue;
++      }
++      if (isBold) {
++        addDot(bold, x, y, boldRadius);
++      } else {
++        addDot(regular, x, y, regularRadius);
++      }
++    }
++  }
++
++  context.fillStyle = GridDotColor.Regular;
++  context.fill(regular);
++  context.fillStyle = GridDotColor.Bold;
++  context.fill(bold);
++  context.restore();
++};
++
+ const frameClip = (
+   frame: ExcalidrawFrameLikeElement,
+   context: CanvasRenderingContext2D,
+@@ -304,7 +373,11 @@ const _renderStaticScene = ({
+ 
+   // Grid
+   if (renderGrid) {
+-    (appState.gridType === "dots" ? strokeDotGrid : strokeGrid)(
++    (appState.gridType === "isometric"
++      ? strokeIsometricDotGrid
++      : appState.gridType === "dots"
++      ? strokeDotGrid
++      : strokeGrid)(
+       context,
+       appState.gridSize,
+       appState.gridStep,
+diff --git a/packages/excalidraw/types.ts b/packages/excalidraw/types.ts
+index 6abc038394c4cacdbf162c699f7a76578610e62f..8061b7c57eed3940a343315cf35a093c485a5a5c 100644
+--- a/packages/excalidraw/types.ts
++++ b/packages/excalidraw/types.ts
+@@ -362,8 +362,8 @@ export interface AppState {
+   gridSize: number;
+   gridStep: number;
+   gridModeEnabled: boolean;
+-  /** how the grid is drawn: lines (default) or dots, like dot-grid paper */
+-  gridType: "lines" | "dots";
++  /** how the grid is drawn: lines (default) or dots, like dot-grid paper (isometric: dots on a triangular lattice) */
++  gridType: "lines" | "dots" | "isometric";
+   viewModeEnabled: boolean;
+ 
+   /** top-most selected groups (i.e. does not include nested groups) */

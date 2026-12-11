@@ -1,21 +1,21 @@
 {
   "apexMod": 2,
   "minEngine": "0.1.0",
-  "madeWith": "0.3.0-rc.13",
+  "madeWith": "0.3.0-rc.19",
   "id": "iso-dot-grid",
   "title": "Isometric dot grid for Excalidraw",
   "author": "Hana",
   "app": "excalidraw/excalidraw",
   "upstream": "https://github.com/excalidraw/excalidraw.git",
   "base": {
-    "ref": "v0.18.0",
-    "sha": "817d8c553c3389650f8b4503984a6d4a5d2f0c11"
+    "ref": "v0.18.1",
+    "sha": "a2ec2889babf7d2295469c6d90ebe77fae57df84"
   },
   "requires": [
     {
       "id": "dot-grid",
-      "hash": "c400d614c6167f52d995ed414d2498f0b0a89325a20151cf948f6190d3b6dc7f",
-      "source": "https://github.com/modjolt/excalidraw-dot-grid/tree/4b01d476e132c40dfe1a016c6b096a44b0748aaa/dot-grid",
+      "hash": "eb3136fa4e8fc0acb0f8b37f7fe6d640d644faabf8278f43e62c46ae6124bedb",
+      "source": "https://github.com/modjolt/excalidraw-dot-grid/tree/fe5864ca9d29f920c2625f40c44d5ecaeb20b1f3/dot-grid",
       "author": "Frankie"
     }
   ],
@@ -52,21 +52,21 @@
       "square-dots-unchanged"
     ],
     "on": {
-      "version": "v0.18.0",
-      "commit": "817d8c553c3389650f8b4503984a6d4a5d2f0c11",
+      "version": "v0.18.1",
+      "commit": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
       "os": "darwin-arm64",
       "node": "22.22.1",
-      "date": "2026-12-10"
+      "date": "2026-12-11"
     }
   },
   "setup": {
     "install": "corepack yarn install --frozen-lockfile",
     "test": "npm test",
     "hints": [
-      "package.json has a build script (yarn --cwd ./excalidraw-app build). If the app must be built before it runs: apex config build \"npm run build\""
+      "package.json has a build script (yarn --cwd ./excalidraw-app build). If the app must be built before it runs: modjolt config build \"npm run build\""
     ],
-    "run": "cd excalidraw-app && ../node_modules/.bin/vite --port 3000 --strictPort",
-    "build": "cd excalidraw-app && VITE_APP_DISABLE_SENTRY=true VITE_APP_DISABLE_PREVENT_UNLOAD=true ../node_modules/.bin/vite build --outDir \"$APEX_BUILD/app\" --emptyOutDir"
+    "run": "cd {copy} && corepack yarn start",
+    "build": "cd excalidraw-app && VITE_APP_DISABLE_SENTRY=true VITE_APP_DISABLE_PREVENT_UNLOAD=true ../node_modules/.bin/vite build --outDir \"$MODJOLT_BUILD/app\" --emptyOutDir"
   },
-  "hash": "d56be6085a4ca786f7d358b791a01d39b8e1a90a45ea1ac1992f14fda0016476"
+  "hash": "1a7e05f4da8114549c736589521b14c9ae83f354f3d6c121fe992742cbb4b976"
 }
