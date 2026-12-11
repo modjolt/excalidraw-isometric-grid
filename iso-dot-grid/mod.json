@@ -15,7 +15,8 @@
     {
       "id": "dot-grid",
       "hash": "c400d614c6167f52d995ed414d2498f0b0a89325a20151cf948f6190d3b6dc7f",
-      "source": "https://github.com/apex-engine-dev/frankie-excalidraw-mods-test/tree/3d1b7871e9ceceafb85b00e8d68b36185dd8cf0a/dot-grid"
+      "source": "https://github.com/modjolt/excalidraw-dot-grid/tree/4b01d476e132c40dfe1a016c6b096a44b0748aaa/dot-grid",
+      "author": "Frankie"
     }
   ],
   "checks": [
