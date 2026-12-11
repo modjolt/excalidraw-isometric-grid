@@ -2,12 +2,31 @@
 
 > **Official ModJolt demonstration mod.** "Hana", credited as its author (and "Frankie", author of the dot-grid mod it builds on), are simulated personas, not real community members.
 
-Isometric dot paper (dots on a triangular lattice) for sketching 3D boxes and isometric diagrams in [Excalidraw](https://github.com/excalidraw/excalidraw) 0.18.0. It builds on the [dot-grid mod](https://github.com/modjolt/excalidraw-dot-grid), which comes along automatically, pinned to the exact version it was made on.
+Isometric dot paper (dots on a triangular lattice) for sketching 3D boxes and isometric diagrams in [Excalidraw](https://github.com/excalidraw/excalidraw) **0.18.1**. It builds on the [dot-grid mod](https://github.com/modjolt/excalidraw-dot-grid), which comes along automatically, pinned to the exact version it was made on.
 
 | Excalidraw as it ships | With this mod |
 |---|---|
-| ![Excalidraw's standard grid lines](images/before-stock-grid-lines.png) | ![Excalidraw with an isometric dot grid](images/after-isometric-grid.png) |
+| ![Excalidraw's standard grid lines behind an isometric box sketch](images/before-stock-grid-lines.png) | ![The same sketch on isometric dot paper](images/after-isometric-grid.png) |
 
-**[Get it, what it changes, and how it is verified →](iso-dot-grid/README.md)**
+## Try this mod
+
+Paste this into Claude Code on your Mac:
+
+```text
+Give me Excalidraw with this exact mod: https://github.com/modjolt/excalidraw-isometric-grid/tree/1c8e343f252e2c7ef6ad4b41dc2f7231f55e4f95/iso-dot-grid and nothing else. If ModJolt is not installed, get it only from its official release https://github.com/modjolt/modjolt/releases/tag/v0.3.0-rc.19 and, before installing, verify the release and asset attestations with gh and check that the archive's SHA-256 is cdbac91ffc65b1254cfb8a1f6445fb11c667d7199fb1a8dcd2d6edc23b014ae9. Use a fresh copy of the Excalidraw version the mod names. Show me what the mods change and stop for my own approval before any third-party code runs. Then open the working app. Stop if any verification fails.
+```
+
+This link is pinned to one exact version (commit `1c8e343f252e2c7ef6ad4b41dc2f7231f55e4f95`), which names the exact dot-grid version (`fe5864ca9d29f920c2625f40c44d5ecaeb20b1f3`) it builds on; this page can change, the pinned files can't.
+
+**Before you paste it:**
+- Check that the ModJolt link in it really is `github.com/modjolt/modjolt`. An attestation shows the file came from that release; it doesn't make the code safe.
+- It needs Claude Code on an Apple-silicon Mac, Node.js 22, git, Google Chrome, about 5 GB free, and 10 to 15 minutes the first time ([full list](https://github.com/modjolt/modjolt/blob/main/docs/QUICKSTART.md)). During private early access, `gh` must be signed in with git access (`gh auth setup-git`).
+- Use a test setup: the customised app runs with your own rights, and undo restores code, not data.
+
+**What it does and doesn't do:** a visual grid in your own local copy of Excalidraw, switched from Excalidraw's right-click menu. It doesn't change snapping or exports, and it isn't a change to excalidraw.com. The upstream proposal for the same idea is [excalidraw#9893](https://github.com/excalidraw/excalidraw/pull/9893); if Excalidraw ships it, use the built-in option.
+
+**Older links:** Commit `486f63e` was made on Excalidraw 0.18.0, which is affected by [GHSA-39h7-pwv7-rc3x](https://github.com/excalidraw/excalidraw/security/advisories/GHSA-39h7-pwv7-rc3x) (fixed in 0.18.1). It stays reachable so old links keep working; use the link above for new copies.
+
+**[What it changes, its checks and evidence →](iso-dot-grid/README.md)** · Problems with this mod: open an issue here (no tokens, private files or personal drawings). ModJolt itself: [its repository](https://github.com/modjolt/modjolt).
 
 Made with [ModJolt](https://github.com/modjolt/modjolt): *Don't rebuild it. Make it yours.* Independent mod, not endorsed by the Excalidraw project; the code change follows Excalidraw's MIT licence ([UPSTREAM-LICENSE](iso-dot-grid/UPSTREAM-LICENSE)).
