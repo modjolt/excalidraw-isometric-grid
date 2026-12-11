@@ -13,7 +13,7 @@ Isometric dot paper (dots on a triangular lattice) for sketching 3D boxes and is
 Paste this into Claude Code on your Mac:
 
 ```text
-Give me Excalidraw with this exact mod: https://github.com/modjolt/excalidraw-isometric-grid/tree/1c8e343f252e2c7ef6ad4b41dc2f7231f55e4f95/iso-dot-grid and nothing else. If ModJolt is not installed, get it only from its official release https://github.com/modjolt/modjolt/releases/tag/v0.3.0-rc.19 and, before installing, verify the release and asset attestations with gh and check that the archive's SHA-256 is cdbac91ffc65b1254cfb8a1f6445fb11c667d7199fb1a8dcd2d6edc23b014ae9. Use a fresh copy of the Excalidraw version the mod names. Show me what the mods change and stop for my own approval before any third-party code runs. Then open the working app. Stop if any verification fails.
+Give me Excalidraw with this exact mod: https://github.com/modjolt/excalidraw-isometric-grid/tree/1c8e343f252e2c7ef6ad4b41dc2f7231f55e4f95/iso-dot-grid and nothing else. If ModJolt is not installed, get it only from its official release https://github.com/modjolt/modjolt/releases/tag/v0.3.0-rc.20 and, before installing, verify the release and asset attestations with gh and check that the archive's SHA-256 is 64455ca1e870259a9e712d7dffc61d7df013db0107168e02bdb2a0197c4ca804. Use a fresh copy of the Excalidraw version the mod names. Show me what the mods change and stop for my own approval before any third-party code runs. Then open the working app. Stop if any verification fails.
 ```
 
 This link is pinned to one exact version (commit `1c8e343f252e2c7ef6ad4b41dc2f7231f55e4f95`), which names the exact dot-grid version (`fe5864ca9d29f920c2625f40c44d5ecaeb20b1f3`) it builds on; this page can change, the pinned files can't.
