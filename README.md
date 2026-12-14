@@ -40,7 +40,7 @@ This link is pinned to one exact version (commit `1c8e343f252e2c7ef6ad4b41dc2f72
 
 **[What it changes, its checks and evidence →](iso-dot-grid/README.md)** · **Did it work for you? [Tell us](https://github.com/modjolt/modjolt/issues/new?template=it-worked.yml&title=Worked%3A%20modjolt/excalidraw-isometric-grid%20on%20%3Csystem%3E)** (two minutes, optional) · Problems with this mod: open an issue here (no tokens, private files or personal drawings). ModJolt itself: [its repository](https://github.com/modjolt/modjolt).
 
-Made with [ModJolt](https://github.com/modjolt/modjolt): *Don't rebuild it. Make it yours.* Independent mod, not endorsed by the Excalidraw project; the code change follows Excalidraw's MIT licence; this repository's own files (checks, docs) are MIT too ([LICENSE](LICENSE)) ([UPSTREAM-LICENSE](iso-dot-grid/UPSTREAM-LICENSE)).
+Made with [ModJolt](https://github.com/modjolt/modjolt), vibe modding: *Make the feature. Keep the change. Share the feature, not the fork.* Independent mod, not endorsed by the Excalidraw project; the code change follows Excalidraw's MIT licence; this repository's own files (checks, docs) are MIT too ([LICENSE](LICENSE)) ([UPSTREAM-LICENSE](iso-dot-grid/UPSTREAM-LICENSE)).
 
 ---
 
