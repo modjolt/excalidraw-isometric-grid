@@ -5,7 +5,7 @@
 
 **Official ModJolt demonstration.** Not a community mod. Not endorsed by the Excalidraw project.
 
-**Not a Mac install.** The app runs on Linux. The checks ran in a Debian virtual machine, not on hardware. It needs the [dot-grid mod](https://github.com/modjolt/excalidraw-dot-grid) at commit `fe5864ca9d29f920c2625f40c44d5ecaeb20b1f3`. That parent is fetched with it. This mod is not a substitute for the parent.
+**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. It also runs on Linux. The checks ran in a Debian virtual machine, not on hardware. It needs the [dot-grid mod](https://github.com/modjolt/excalidraw-dot-grid) at commit `fe5864ca9d29f920c2625f40c44d5ecaeb20b1f3`. That parent is fetched with it. This mod is not a substitute for the parent.
 
 | Excalidraw as it ships | With this mod |
 |---|---|
@@ -21,7 +21,7 @@ Isometric dot paper (dots on a triangular lattice) for sketching 3D boxes and is
 /plugin install modjolt --marketplace modjolt/modjolt
 ```
 
-**2.** On Linux, paste. On a Mac, this does not produce a running app.
+**2.** Paste:
 
 ```text
 Give me Excalidraw with this exact mod: https://github.com/modjolt/excalidraw-isometric-grid/tree/1c8e343f252e2c7ef6ad4b41dc2f7231f55e4f95/iso-dot-grid and nothing else. Use ModJolt from its Claude Code plugin; if ModJolt is not installed, stop and ask me to run /plugin install modjolt --marketplace modjolt/modjolt first. Use a fresh copy of the excalidraw version the mod names. Show me what the mod changes and stop for my own approval before any third-party code runs. Then open the working app.
@@ -41,7 +41,7 @@ A visual grid in your own local copy of Excalidraw, switched from Excalidraw's r
 
 | | Application runtime | Check record |
 |---|---|---|
-| macOS | Not supported. | Not recorded. Not run in the Mac Linux VM either. |
+| macOS | Native. Installed, built and the feature tried on a Mac, 2026-12-15, with ModJolt 0.4.0-rc.6. | Its checks need a browser and do not run on a Mac when you add the mod. See Linux. |
 | Linux | The app runs on Linux, with the dot-grid parent. | Debian 13 virtual machine, not hardware. Date not recorded. Code: Excalidraw v0.18.1, mod tree `1c8e343f252e2c7ef6ad4b41dc2f7231f55e4f95`, parent `fe5864ca9d29f920c2625f40c44d5ecaeb20b1f3`. Evidence: `images/before-stock-grid-lines.png` in that tree. `images/after-isometric-grid.png` on this page is not in that tree. Checks: `iso-drawn` and `square-dots-unchanged`. |
 
 Checked with Node.js 22. Yarn via Corepack. Builds the app before its checks. Builds on the dot-grid mod (fetched with it).
