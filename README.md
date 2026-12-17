@@ -11,6 +11,8 @@
 |---|---|
 | ![Excalidraw's standard grid lines behind an isometric box sketch](images/before-stock-grid-lines.png) | ![The same sketch on isometric dot paper](images/after-isometric-grid.png) |
 
+**Try it now, nothing to install:** download [`excalidraw-5-mods.html`](https://github.com/modjolt/modjolt/releases/download/most-wanted-demo-1/excalidraw-5-mods.html) (8 MB) and open it in your browser. It is Excalidraw 0.18.1 with this mod and four others, and it works offline.
+
 Isometric dot paper (dots on a triangular lattice) for sketching 3D boxes and isometric diagrams in [Excalidraw](https://github.com/excalidraw/excalidraw) **0.18.1**. It builds on the [dot-grid mod](https://github.com/modjolt/excalidraw-dot-grid), which comes along automatically, pinned to the exact version it was made on.
 
 ## Install
