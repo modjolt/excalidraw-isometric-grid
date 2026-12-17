@@ -5,8 +5,6 @@
 
 **Official ModJolt demonstration.** Not a community mod. Not endorsed by the Excalidraw project.
 
-**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. It also runs on Linux. Checked on Debian, in a virtual machine. It needs the [dot-grid mod](https://github.com/modjolt/excalidraw-dot-grid) at commit `fe5864ca9d29f920c2625f40c44d5ecaeb20b1f3`. That parent is fetched with it. This mod is not a substitute for the parent.
-
 | Excalidraw as it ships | With this mod |
 |---|---|
 | ![Excalidraw's standard grid lines behind an isometric box sketch](images/before-stock-grid-lines.png) | ![The same sketch on isometric dot paper](images/after-isometric-grid.png) |
@@ -18,6 +16,8 @@ Isometric dot paper (dots on a triangular lattice) for sketching 3D boxes and is
 **Asked for in** [excalidraw #5345](https://github.com/excalidraw/excalidraw/discussions/5345) ([our answer](https://github.com/excalidraw/excalidraw/issues/6773#issuecomment-7650276803)).
 
 ## Install
+
+**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. It also runs on Linux. Checked on Debian, in a virtual machine. It needs the [dot-grid mod](https://github.com/modjolt/excalidraw-dot-grid) at commit `fe5864ca9d29f920c2625f40c44d5ecaeb20b1f3`. That parent is fetched with it. This mod is not a substitute for the parent.
 
 **1.** Once, in Claude Code:
 
