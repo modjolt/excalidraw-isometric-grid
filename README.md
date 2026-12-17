@@ -15,6 +15,8 @@
 
 Isometric dot paper (dots on a triangular lattice) for sketching 3D boxes and isometric diagrams in [Excalidraw](https://github.com/excalidraw/excalidraw) **0.18.1**. It builds on the [dot-grid mod](https://github.com/modjolt/excalidraw-dot-grid), which comes along automatically, pinned to the exact version it was made on.
 
+**Asked for in** [excalidraw #5345](https://github.com/excalidraw/excalidraw/issues/5345) ([our answer](https://github.com/excalidraw/excalidraw/issues/6773#issuecomment-7650276803)).
+
 ## Install
 
 **1.** Once, in Claude Code:
